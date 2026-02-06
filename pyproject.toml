@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclaw-autopilot-manager"
+version = "0.1.0"
+description = "Local macOS CLI to manage OpenClaw autopilot-related launchd jobs and show quick status."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "OpenClaw community" }]
+keywords = ["openclaw", "launchd", "macos", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS :: MacOS X",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+ocam = "openclaw_autopilot_manager.cli:main"
+openclaw-autopilot-manager = "openclaw_autopilot_manager.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/DongXinkai-Clawbot/openclaw-autopilot-manager"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
